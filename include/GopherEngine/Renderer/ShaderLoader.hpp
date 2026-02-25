@@ -9,7 +9,8 @@ namespace GopherEngine
 {
     enum class ShaderType
     {
-        Unlit
+        Unlit,
+        BlinnPhong
     };
 
     class ShaderLoader

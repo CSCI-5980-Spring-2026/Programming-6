@@ -1,5 +1,7 @@
 #include "UNLIT_VERT_SHADER.h"
 #include "UNLIT_FRAG_SHADER.h"
+#include "BLINN_PHONG_VERT_SHADER.h"
+#include "BLINN_PHONG_FRAG_SHADER.h"
 
 #include <GopherEngine/Renderer/ShaderLoader.hpp>
 
@@ -21,6 +23,16 @@ namespace GopherEngine
                     return shader_cache_[shader_type];
 
                 auto shader = make_shared<ShaderProgram>(UNLIT_VERT_SHADER, UNLIT_FRAG_SHADER);
+                shader_cache_[shader_type] = shader;
+                return shader;
+            }
+
+            case ShaderType::BlinnPhong:
+            {
+                if(shader_cache_.find(shader_type) != shader_cache_.end())
+                    return shader_cache_[shader_type];
+
+                auto shader = make_shared<ShaderProgram>(BLINN_PHONG_VERT_SHADER, BLINN_PHONG_FRAG_SHADER);
                 shader_cache_[shader_type] = shader;
                 return shader;
             }

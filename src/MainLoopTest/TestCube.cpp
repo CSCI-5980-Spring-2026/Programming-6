@@ -2,6 +2,7 @@
 
 #include <GopherEngine/Resource/MeshFactory.hpp>
 #include <GopherEngine/Renderer/UnlitMaterial.hpp>
+#include <GopherEngine/Renderer/BlinnPhongMaterial.hpp>
 #include <GopherEngine/Core/Utils.hpp>
 #include <GopherEngine/Resource/Texture.hpp>
 using namespace GopherEngine;
@@ -30,8 +31,8 @@ void TestCube::initialize(Transform& transform) {
         cube_mesh->array_buffer_[i + 9] = 1.f;              
     }
 
-    auto cube_material = make_shared<UnlitMaterial>();
-    //cube_material->set_color(glm::vec3(1.f, 0, 1.f)); 
+    auto cube_material = make_shared<BlinnPhongMaterial>();
+    //cube_material->set_ambient_color(glm::vec3(1.f, 0, 1.f)); 
 
     // Load a texture from disk and set it on the material. 
     sf::Image image;

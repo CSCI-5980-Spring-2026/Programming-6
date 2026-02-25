@@ -77,6 +77,8 @@ function(embed_shader TARGET SHADER_FILE VAR_NAME)
 endfunction()
 embed_shader(GopherEngineRenderer ${CMAKE_CURRENT_SOURCE_DIR}/src/GopherEngine/Renderer/shaders/unlit.vert UNLIT_VERT_SHADER)
 embed_shader(GopherEngineRenderer ${CMAKE_CURRENT_SOURCE_DIR}/src/GopherEngine/Renderer/shaders/unlit.frag UNLIT_FRAG_SHADER)
+embed_shader(GopherEngineRenderer ${CMAKE_CURRENT_SOURCE_DIR}/src/GopherEngine/Renderer/shaders/blinnphong.vert BLINN_PHONG_VERT_SHADER)
+embed_shader(GopherEngineRenderer ${CMAKE_CURRENT_SOURCE_DIR}/src/GopherEngine/Renderer/shaders/blinnphong.frag BLINN_PHONG_FRAG_SHADER)
 
 # Resource library
 add_library(GopherEngineResource)

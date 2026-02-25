@@ -46,6 +46,9 @@ namespace GopherEngine {
         // because we have not implemented parent-child relationships yet.
         world_matrix_ = local_matrix_; 
 
+        for (const auto& component : components_) {
+            component->pre_draw(local_matrix_, world_matrix_, context);
+        }
     }
     
     void Node::draw(const RenderContext& context) {
