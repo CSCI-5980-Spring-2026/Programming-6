@@ -1,6 +1,7 @@
 #pragma once
 
 #include <GopherEngine/Renderer/Material.hpp>
+#include <GopherEngine/Resource/Texture.hpp>
 
 #include <memory>
 
@@ -14,7 +15,12 @@ class UnlitMaterial : public Material {
         void set_color(const glm::vec3 &color);
         glm::vec3 get_color() const;
 
+        void set_texture(std::shared_ptr<Texture> texture);
+        std::shared_ptr<Texture> get_texture() const;
+        void clear_texture();
+
     private:
         glm::vec3 color_{1.f, 1.f, 1.f}; 
+        std::shared_ptr<Texture> texture_;
     };
 }

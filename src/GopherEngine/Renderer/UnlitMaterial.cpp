@@ -43,6 +43,15 @@ namespace GopherEngine {
         // Lazy upload to GPU on first draw, return if upload fails
         if(mesh.vao_ == 0 && !ResourceUploader::upload_mesh(mesh))
             return;
+
+        // Lazy load the texture to GPU if it hasn't been uploaded 
+        bool use_texture = false;
+        if(texture_) {
+            if(texture_->texture_id_ == 0)
+                use_texture = ResourceUploader::upload_texture(*texture_);
+            else 
+                use_texture = true;
+        }
             
         // Retrieve and bind the shader program
         auto shader_program = ShaderLoader::load_shader(ShaderType::Unlit);
@@ -51,11 +60,17 @@ namespace GopherEngine {
         // Update material uniform buffer object (UBO)
         UnlitUBO ubo;
         ubo.color = glm::vec4(color_, 1.f);
-        ubo.use_texture = 0;
+        ubo.use_texture = use_texture ? 1 : 0;
 
         // Upload the material UBO data to the GPU
         glBindBuffer(GL_UNIFORM_BUFFER, shader_program->get_material_ubo());
         glBufferSubData(GL_UNIFORM_BUFFER, 0, sizeof(UnlitUBO), &ubo);
+
+        // If we are using a texture, bind it to unit 0
+        if(use_texture) {    
+            glActiveTexture(GL_TEXTURE0);
+            glBindTexture(GL_TEXTURE_2D, texture_->texture_id_);
+        }
 
         // Bind the vertex array and draw the mesh
         glBindVertexArray(mesh.vao_);
@@ -72,5 +87,17 @@ namespace GopherEngine {
 
     glm::vec3 UnlitMaterial::get_color() const {
         return color_;
+    }
+
+    void UnlitMaterial::set_texture(std::shared_ptr<Texture> texture) {
+        texture_ = std::move(texture);
+    }
+
+    std::shared_ptr<Texture> UnlitMaterial::get_texture() const {
+        return texture_;
+    }
+
+    void UnlitMaterial::clear_texture() {
+        texture_.reset();
     }
 } 

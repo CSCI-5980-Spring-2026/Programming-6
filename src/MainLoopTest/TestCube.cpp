@@ -3,6 +3,7 @@
 #include <GopherEngine/Resource/MeshFactory.hpp>
 #include <GopherEngine/Renderer/UnlitMaterial.hpp>
 #include <GopherEngine/Core/Utils.hpp>
+#include <GopherEngine/Resource/Texture.hpp>
 using namespace GopherEngine;
 
 #include <SFML/Graphics/Image.hpp>
@@ -30,7 +31,21 @@ void TestCube::initialize(Transform& transform) {
     }
 
     auto cube_material = make_shared<UnlitMaterial>();
-    cube_material->set_color(glm::vec3(1.f, 0, 1.f)); 
+    //cube_material->set_color(glm::vec3(1.f, 0, 1.f)); 
+
+    // Load a texture from disk and set it on the material. 
+    sf::Image image;
+    if (image.loadFromFile("assets/Gravel_001_BaseColor.jpg")) {
+        auto texture = make_shared<Texture>();
+        texture->width_ = image.getSize().x;
+        texture->height_ = image.getSize().y;
+        texture->format_ = Texture::Format::RGBA;
+        texture->pixels_.assign(
+            image.getPixelsPtr(),
+            image.getPixelsPtr() + texture->width_ * texture->height_ * 4
+        );
+        cube_material->set_texture(texture);
+    } 
 
     set_mesh(cube_mesh);
     set_material(cube_material);
